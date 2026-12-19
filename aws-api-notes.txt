@@ -8,8 +8,17 @@
 # Where bucketName is only needed for bucket operations
 # (found in sample here: https://docs.aws.amazon.com/AmazonS3/latest/API/sig-v4-examples-using-sdks.html#sig-v4-examples-using-sdk-dotnet)
 #
+# S3 operations
+# https://docs.aws.amazon.com/AmazonS3/latest/API/API_Operations_Amazon_Simple_Storage_Service.html
+#
 # List buckets
 awscurl --service s3 https://s3.amazonaws.com/
+
+# Listing a bucket that allows anonymous access:
+# s3://globalnightlight/ (us-east-1) The World Bank Light Every Night dataset
+
+aws s3 ls s3://globalnightlight --no-sign-request
+curl https://globalnightlight.s3.amazonaws.com/?prefix=201205
 
 # EC2 URL is https://ec2[.region].amazonaws.com/
 # Where region is omitted for us-east-1
